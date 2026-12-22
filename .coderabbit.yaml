@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Adapted from e2e-inc/e2e's .coderabbit.yaml (Apache-2.0).
+language: 'en-US'
+early_access: false
+
+reviews:
+  profile: 'chill'
+  high_level_summary: false
+  poem: false
+  review_status: false
+  collapse_walkthrough: true
+  changed_files_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+
+  auto_review:
+    enabled: false
+    drafts: false
+
+  path_filters:
+    - '**'
+    - '!pnpm-lock.yaml'
+    - '!**/CHANGELOG.md'
+    - '!**/dist/**'
+
+  path_instructions:
+    - path: '**/*'
+      instructions: |-
+        Report only problems this PR introduces, in lines it adds, changes or
+        removes, or in unchanged code that the change breaks. Never report
+        pre-existing bugs or list S3 features and storage backends the package
+        does not support, unless the PR claims to add them.
+
+        Only flag defects with a concrete reachable failure scenario (wrong
+        user-visible behavior, security, contract break, or data loss). Do not
+        post nits. Do not duplicate checks CI runs (oxlint, fallow, typecheck).
+        Zero comments on a clean PR is a good review.
+
+        Treat any path that could print, log, or send a credential, a signed
+        URL, or the content of a recording as a blocker. Signing requests to
+        the store the user configured, and writing recordings to it, is
+        expected.
+
+        A real credential, token or private key committed in any file,
+        including tests, examples, workflows and docs, is a blocker.
+        Placeholder values in examples and the fixed test credentials of the
+        local S3 server in CI are not.
+
+        Request a new test only when you can name a realistic regression that
+        TypeScript, lint, and existing tests miss. Do not ask for tests of
+        exotic or speculative edges.
+    - path: '**/*.md'
+      instructions: |-
+        Flag factual errors, wrong option or IAM action names, wrong defaults,
+        or broken examples. Skip wording micro-qualifications and style
+        preferences.
+
+  tools:
+    biome:
+      enabled: false
+    oxc:
+      enabled: false
+
+  pre_merge_checks:
+    title:
+      mode: 'off'
+    description:
+      mode: 'off'
+    issue_assessment:
+      mode: 'off'
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - 'AGENTS.md'
+      - 'CONTRIBUTING.md'
+
+chat:
+  auto_reply: false
