@@ -1,0 +1,9 @@
+# pnpm 12 waits a day before it installs a new release. The wait is off so an
+# e2e nightly can be installed on its release day.
+minimumReleaseAge: 0
+
+# This repo does not use e2e's agent skill. Without this, pnpm lists it as
+# awaiting approval on every install.
+permissions:
+  e2e:
+    skills: false

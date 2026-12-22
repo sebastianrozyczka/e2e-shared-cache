@@ -1,0 +1,58 @@
+{
+  "name": "e2e-shared-cache",
+  "version": "0.0.0",
+  "description": "Share one e2e replay cache between many machines, over S3 or a network folder",
+  "keywords": [
+    "e2e",
+    "testing",
+    "ai-testing",
+    "replay",
+    "cache",
+    "s3"
+  ],
+  "license": "Apache-2.0",
+  "author": "sebastianrozyczka",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sebastianrozyczka/e2e-shared-cache.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sebastianrozyczka/e2e-shared-cache/issues"
+  },
+  "homepage": "https://github.com/sebastianrozyczka/e2e-shared-cache#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public",
+    "tag": "latest"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --project tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "vitest run --passWithNoTests"
+  },
+  "peerDependencies": {
+    "e2e": ">=0.26.0 <1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "e2e": "0.26.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": "^22.22.3 || >=24.8.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
