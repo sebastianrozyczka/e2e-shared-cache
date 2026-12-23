@@ -188,6 +188,9 @@ importers:
       '@arethetypeswrong/cli':
         specifier: 0.18.6
         version: 0.18.6
+      '@e2e-dev/core':
+        specifier: 0.26.1
+        version: 0.26.1
       '@types/node':
         specifier: 22.20.8
         version: 22.20.8

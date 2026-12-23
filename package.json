@@ -43,13 +43,14 @@
     "check:package": "publint --strict && attw --pack . --profile esm-only",
     "typecheck": "tsc",
     "lint": "oxlint",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "peerDependencies": {
     "e2e": ">=0.26.0 <1"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",
+    "@e2e-dev/core": "0.26.1",
     "@types/node": "22.20.8",
     "e2e": "0.26.1",
     "oxlint": "1.99.0",
